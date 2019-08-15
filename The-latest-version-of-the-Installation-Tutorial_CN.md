@@ -5,8 +5,7 @@
 - [插件](#插件)
 - [配置](#配置)
 - [如何运行](#如何运行)
-- [License](#license)
-- [Preface](#preface)
+
 
 # 入门
 ## 环境
@@ -24,7 +23,7 @@
 chmod +x install-bard-server.bash
 ./install-bard-server.bash
 ```
-安装脚本会在最后要求你配置配置文件。 配置文件问题请移步配置文件的wiki页面，或者直接根据初始配置文件的注释填写。
+安装脚本会在最后要求你配置配置文件。 配置文件问题请移步配置文件介绍，或者直接根据初始配置文件的注释填写。
 2. client:  
 客户端分为两种，记住windows的客户端安装shell应该运行在git bash下，或者其他能运行shell的终端下。  
 windows:   
@@ -38,7 +37,7 @@ linux and mac:
 chmod +x install-bard-client.bash
 ./install-bard-client.bash
 ```
-安装脚本会在最后要求你配置配置文件。 配置文件问题请移步配置文件的wiki页面，或者直接根据初始配置文件的注释填写。
+安装脚本会在最后要求你配置配置文件。 配置文件问题请移步配置文件介绍，或者直接根据初始配置文件的注释填写。
 
 # 插件
 windows不支持插件，unix-like系统支持。  
@@ -100,3 +99,18 @@ debug: true
 slog: true
 ```
 
+# 如何运行
+在下载阶段除了下载了安装脚本(install-*.bash or sh)，还下载了<code>bard-server.bash</code>和<code>bard-client.sh</code>。在之前同一个文件夹下运行以下命令
+```shell
+# 开启服务器
+./bard-server.bash start
+
+# 关闭服务器
+./bard-server.bash stop
+
+# 开启客户端
+./bard-client.sh start
+
+# 关闭客户端
+./bard-client stop
+```

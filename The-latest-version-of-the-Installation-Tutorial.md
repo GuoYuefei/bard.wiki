@@ -6,3 +6,7 @@
 - [How To Start](#how-to-start)
 - [License](#license)
 - [Preface](#preface)
+
+# Getting Started
+## Download
+First you should download the script I provided on the release page.

@@ -1,1 +1,0 @@
-**If you don't think the document is clear enough, you can submit the issue.**

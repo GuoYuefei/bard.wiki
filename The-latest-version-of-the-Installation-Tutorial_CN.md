@@ -46,3 +46,52 @@ windows有原始带有的加密、控制子协议等功能的插件，但无法�
 linux和mac支持在程序编译好后向插件文件夹下添加.so文件来动态的添加插件。  插件文件夹（若不存在请自行创建）暂定<code>./(server|client)/debug/plugins</code>和<code>./(server|client)/debug/sub_protocols</code>. 前者和后置插件编写方式有所不同，具体请参照plugin的wiki页面。
 
 # 配置
+```yaml
+# 服务器： 必填，这个是服务器的ip或者是域名 这个对于服务器没有实际作用，但是它会影响到服务器开启之后终端的提示显示。
+# 客户端： 必填，这个是客户端将要连接的服务器端的地址
+server: 47.100.167.83
+
+# 服务器： 必填，这个是服务器打开监听的端口号
+# 客户端： 必填，这个是客户端将要连接的服务器的端口号
+server_port: 1081
+
+# timeout时间，单位为秒。 客户端和服务器端配置中的最小值是最终连接的timeout时间
+timeout: 60
+
+# 仅客户端有用，监听本地网络，当设置回环网络地址的时候仅本机可用此代理。当设置局域网地址时可给局域网用户提供代理服务
+local_address: 127.0.0.1
+# 仅客户端有用，监听本地网络的端口号
+local_port: 1082
+
+
+# Supported authentication methods                             支持的认证方式 ， 这边服务程序只支持一种验证方式，需要在以下二者中选择一种认知方式
+# 0 Represents that validation is not required                 表示无验证
+# 2 Indicates that account password verification is required   表示进行账号密码认证
+# 客户端的本地服务器下，建议设置为0，本地无需认证。 否则只能用以下配置的账号密码登录本地服务器
+# 服务器端建议设置2，保护服务器的安全性。
+authority_method: 0
+
+# 该设置，在远程代理服务器下为服务器设定用户信息。
+# 该设置，在本地服务器下为连接远程服务器用户信息(数组第一项) 和 如果本地服务器需要验证，那么也是本地服务器的账户密码(整个数组)
+users:
+  - username: bard
+    password: bard1234
+    com_config:
+      plugins:
+        - base
+      TCSP: Default
+  - username: bard2
+    password: bard21234
+
+# 全局通讯配置
+com_config:
+  plugins:
+    - base
+  TCSP: Default
+
+## Debugging Open Switch and Switch of Logging System
+## default： false
+debug: true
+slog: true
+```
+

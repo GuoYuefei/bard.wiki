@@ -134,4 +134,5 @@ type TCSubProtocol interface {
 具体实现过程参见[TCSubProtocol.go](https://github.com/GuoYuefei/bard/blob/master/bard/TCSubProtocol.go)中DefaultTCSP的实现。
 
 # Windows下如何处理插件问题
-
+一般只有客户端才可能是windows系统，如果你的server是windows系统，那我也无话可说了。。。  
+这边只关注客户端是windows的情况，当你写好插件之后，将暴露出变量写入这个切片中[plugins](https://github.com/GuoYuefei/bard/blob/master/client/win_plugin/plugin.go), 如果是子协议插件就写入切片[subProtocols](https://github.com/GuoYuefei/bard/blob/master/client/win_sub_protocol/sub_protocol.go)中。。。之后重新编译主程序。

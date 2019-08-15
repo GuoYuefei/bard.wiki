@@ -87,3 +87,51 @@ type IPlugin interface {
 ## 示例及工具
 示例，请移步[bard-plugin](https://github.com/GuoYuefei/bard-plugin/tree/master/base)包下base插件。  
 工具，在本人写插件的时候一些实用的函数会抽象到这边[bard-plugin-unil](https://github.com/GuoYuefei/bard-plugin/tree/master/util)
+
+# 如何编写子协议插件
+## 子协议的作用
+现在能想到的作用也就
+1. 得到接下来加密包的长度（发送的时候一起加密的，但是在读取的时候网络包很不一定一起到，所以需要靠子协议获取发送时加密的完整包。这样加密才能正常进行。）
+2. 对一些信息进行确认，比如在头部放置本条信息的校验信息如md5，当获取到该包计算md5后发现md5值和头部所带的不同就知道信息传输出错了。
+## 规范
+子协议插件的SymbolName必须为<code>T</code>  
+以下为子协议插件的接口，子协议必须实现以下接口并用<code>T</code>作为SymbolName保留
+```go
+const SUBP_SYMBOL_NAME = "T"
+type TCSPReadDo interface {
+	// @describe 根据协议从conn中读取控制信息
+	// @param conn io.Reader 可以读取的连接
+	// @return []byte 本函数从conn中读取的内容
+	// @return uint 得到接下来数据包的长度
+	ReadDo(conn io.Reader) ([]byte, int)
+}
+
+type TCSPWriteDo interface {
+	// @describe 根据协议添加控制信息
+	// @param	[]byte 原自己切片
+	// @return []byte 添加控制信息后的切片
+	// @return int 添加控制信息后切片的长度
+	WriteDo([]byte) ([]byte, int)
+}
+
+/**
+	传输控制子协议
+ */
+type TCSubProtocol interface {
+	TCSPReadDo
+	TCSPWriteDo
+	ID() string
+}
+```
+子协议接口比较简单就三个函数。 
+1. <code>ID() string</code> 表示插件的id，这个可以用户配置文件配置。  
+2. <code>WriteDo([]byte) ([]byte, int)</code>将一些控制信息写入[]byte（一般写入头部，好控制）,并返回添加好控制信息的切片和长度。
+3. <code>ReadDo(conn io.Reader) ([]byte, int)</code>从io.Reader中读取信息，分析控制信息。返回读取到的切片信息和接下来数据包的长度。如果返回长度为0就认为有错误。
+
+## 利用AssembleTCSP结构体
+参见[AssembleSubProtocol.go](https://github.com/GuoYuefei/bard-plugin/blob/master/sub_protocol/AssembleSubProtocol.go)  
+只需要实现两个功能函数后使用<code>NewAssembleTCSP</code>函数生成<code>TCSubProtocol</code>接口。  
+具体实现过程参见[TCSubProtocol.go](https://github.com/GuoYuefei/bard/blob/master/bard/TCSubProtocol.go)中DefaultTCSP的实现。
+
+# Windows下如何处理插件问题
+

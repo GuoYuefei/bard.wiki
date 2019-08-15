@@ -1,4 +1,4 @@
-# Seeking Translation. See Chinese version
+# Seeking Translation. See [Chinese version](https://github.com/GuoYuefei/bard/wiki/The-latest-version-of-the-Installation-Tutorial_CN)
 - [Getting Started](#getting-started)
   + [Download](#download)
   + [Install](#install)

@@ -47,6 +47,7 @@ linux和mac支持在程序编译好后向插件文件夹下添加.so文件来动
 
 # 配置
 ```yaml
+
 # 服务器： 必填，这个是服务器的ip或者是域名 这个对于服务器没有实际作用，但是它会影响到服务器开启之后终端的提示显示。
 # 客户端： 必填，这个是客户端将要连接的服务器端的地址
 server: 47.100.167.83
@@ -60,6 +61,7 @@ timeout: 60
 
 # 仅客户端有用，监听本地网络，当设置回环网络地址的时候仅本机可用此代理。当设置局域网地址时可给局域网用户提供代理服务
 local_address: 127.0.0.1
+
 # 仅客户端有用，监听本地网络的端口号
 local_port: 1082
 
@@ -71,27 +73,30 @@ local_port: 1082
 # 服务器端建议设置2，保护服务器的安全性。
 authority_method: 0
 
-# 该设置，在远程代理服务器下为服务器设定用户信息。
-# 该设置，在本地服务器下为连接远程服务器用户信息(数组第一项) 和 如果本地服务器需要验证，那么也是本地服务器的账户密码(整个数组)
-users:
-  - username: bard
-    password: bard1234
-    com_config:
-      plugins:
-        - base
-      TCSP: Default
+# 服务器： 用户信息数组，用于记录可以登录本服务器的用户信息
+# 客户端： 1. 该设置，客户端会使用该配置数组的第一个数据当做用户信息来请求服务器验证
+# 客户端： 2. 该设置，在设置anthority_mothod为2时，配置的整个数组的作用与服务器端下相同。
+users:                                       # 用户信息
+  - username: bard                           # 用户名
+    password: bard1234                       # 对应的密码
+    com_config:                              # 通讯配置信息
+      plugins:                               # 通讯使用的插件，数组形式，可以配备多个。 
+        - base                               # 插件的id
+      TCSP: Default                          # 通讯配备的通讯子协议， 单个， Default为默认子协议的id。
   - username: bard2
     password: bard21234
 
-# 全局通讯配置
+# 全局通讯配置 用于在没有确认用户前的通讯和没有配置通讯信息的用户的通讯过程
 com_config:
   plugins:
     - base
   TCSP: Default
 
-## Debugging Open Switch and Switch of Logging System
-## default： false
+
+# debug默认为false， 可以不填。为true是会输出一些调试信息
 debug: true
+
+# 日志系统。会将一些异常记录到bard.log文件中. 默认为false
 slog: true
 ```
 

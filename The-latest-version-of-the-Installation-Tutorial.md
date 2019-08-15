@@ -1,3 +1,4 @@
+# Seeking Translation. See Chinese version
 - [Getting Started](#getting-started)
   + [Download](#download)
   + [Install](#install)

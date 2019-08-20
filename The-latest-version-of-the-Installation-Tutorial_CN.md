@@ -23,7 +23,7 @@
 chmod +x install-bard-server.bash
 ./install-bard-server.bash
 ```
-安装脚本会在最后要求你配置配置文件。 配置文件问题请移步配置文件介绍，或者直接根据初始配置文件的注释填写。
+安装脚本会在最后要求你配置配置文件。 配置文件问题请移步配置文件介绍，或者直接根据初始配置文件的注释填写。  
 2. client:  
 客户端分为两种，记住windows的客户端安装shell应该运行在git bash下，或者其他能运行shell的终端下。  
 windows:   

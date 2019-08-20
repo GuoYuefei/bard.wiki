@@ -87,8 +87,8 @@ type IPlugin interface {
 插件的SymbolName必须为<code>V</code>。可以参见[bard-plugin-base-server](https://github.com/GuoYuefei/bard-plugin/blob/master/base/server/get_des_cfb_server.go)。  
 并且暴露的必须为变量而非其指针，所以接口应该在变量上实现而非变量指针上实现。可以参见[bard-plugin-base](https://github.com/GuoYuefei/bard-plugin/blob/master/base/base.go)。  
 ## 示例及工具
-示例，请移步[bard-plugin](https://github.com/GuoYuefei/bard-plugin/tree/master/base)包下base插件。  
-工具，在本人写插件的时候一些实用的函数会抽象到这边[bard-plugin-unil](https://github.com/GuoYuefei/bard-plugin/tree/master/util)
+示例，请移步[bard-plugin-base](https://github.com/GuoYuefei/bard-plugin/tree/master/base)包下base插件。  
+工具，在本人写插件的时候一些实用的函数会抽象到这边[bard-plugin-util](https://github.com/GuoYuefei/bard-plugin/tree/master/util)
 
 # 如何编写子协议插件
 ## 子协议的作用
